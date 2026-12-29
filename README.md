@@ -14,6 +14,8 @@ The computer and the file are simulated. The journal, the reservation and the de
 
 ## Try it
 
+**Without running anything:** the animation above, the [recorded demo result](docs/examples/demo-result.json) and the [automated checks](https://github.com/mufasa1611/sandra-automation-showcase/actions/workflows/ci.yml) can be viewed directly on GitHub.
+
 **In the browser** (needs a GitHub account and uses its Codespaces allowance): open it and run `python demo.py`.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mufasa1611/sandra-automation-showcase?quickstart=1)
@@ -67,6 +69,7 @@ flowchart LR
 
 The tests also cover crashes in the middle of a completion, two tasks competing for one file, forged or outdated proof, and mouse or keyboard actions that were refused or stopped halfway.
 
+- [Running and cleaning up](docs/running.md): versions, local files, Codespaces and a focused test
 - [Guide to the files](docs/files.md): what each source file does
 - [Verification record](docs/verification.md): test runs, environments and limits
 
