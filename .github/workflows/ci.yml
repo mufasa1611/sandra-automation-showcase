@@ -1,0 +1,34 @@
+name: Offline automation checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  automation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run journal, contract and verification tests
+        run: python -m unittest discover -s tests -t . -v
+      - name: Run and validate synthetic operation lifecycle
+        run: |
+          python demo.py > demo-result.json
+          cat demo-result.json
+          python - <<'PY'
+          import json, pathlib
+          result = json.loads(pathlib.Path('demo-result.json').read_text())
+          assert result['states'] == ['QUEUED', 'CLAIMED', 'RUNNING', 'VERIFYING', 'COMPLETED'], result
+          assert result['idempotent_replay'] is True, result
+          assert result['state_after_restart'] == 'COMPLETED', result
+          PY
