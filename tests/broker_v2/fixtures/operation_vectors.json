@@ -1,0 +1,645 @@
+{
+  "notice": "Frozen valid normalization/hash vectors; generated without device/SDK/network calls. Canonical tests read only this fixture, not old modules.",
+  "now": 1800000000,
+  "principal": {
+    "owner": "example-owner",
+    "client": "example-client",
+    "devices": [
+      "example-pc"
+    ]
+  },
+  "binding": {
+    "owner": "example-owner",
+    "device": "example-pc",
+    "identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "enrolled": true,
+    "protected": false
+  },
+  "temporary_host_context_expires_epoch": 1800000900,
+  "rows": [
+    {
+      "operation": "file_read",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000001",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_read",
+        "arguments": {
+          "path": "c:/Fixture/Grüße.txt"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "path": "C:\\Fixture\\Grüße.txt",
+        "offset": 0,
+        "length": 4096
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000001",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_read",
+        "arguments": {
+          "path": "c:\\fixture\\grüße.txt",
+          "offset": 0,
+          "length": 4096
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "09e160e61995baea4b4ab515749b49249aa0f5805dce51a835eac16ce00f66b2",
+      "sensitive": false
+    },
+    {
+      "operation": "file_write",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000002",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_write",
+        "arguments": {
+          "path": "c:/Fixture/Grüße.txt",
+          "content_base64": "2KPZh9mE2YvYpyDigJQgR3LDvMOfZSBhdXMgS8O2bG4=",
+          "expected_sha256": "missing"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "path": "C:\\Fixture\\Grüße.txt",
+        "content_base64": "2KPZh9mE2YvYpyDigJQgR3LDvMOfZSBhdXMgS8O2bG4=",
+        "expected_sha256": "missing"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000002",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_write",
+        "arguments": {
+          "path": "c:\\fixture\\grüße.txt",
+          "content_base64": "2KPZh9mE2YvYpyDigJQgR3LDvMOfZSBhdXMgS8O2bG4=",
+          "expected_sha256": "missing"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "4cd19ce4accdc1da8e0a99429413a499ff32842c31d003134c43916ef856f109",
+      "sensitive": false
+    },
+    {
+      "operation": "file_write",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000003",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_write",
+        "arguments": {
+          "path": "c:/Fixture/Grüße.txt",
+          "content_base64": "YQ==",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "path": "C:\\Fixture\\Grüße.txt",
+        "content_base64": "YQ==",
+        "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000003",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_write",
+        "arguments": {
+          "path": "c:\\fixture\\grüße.txt",
+          "content_base64": "YQ==",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "acbaabec94a01ece3bd37b432aefce91051c39e289aede452d608c9dc8fc2bfb",
+      "sensitive": true
+    },
+    {
+      "operation": "file_mkdir",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000004",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_mkdir",
+        "arguments": {
+          "path": "c:/Fixture/NewFolder"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "path": "C:\\Fixture\\NewFolder"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000004",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_mkdir",
+        "arguments": {
+          "path": "c:\\fixture\\newfolder"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "ce44903fa7ad5220113a9b5e5a7d970908ea862f053f6b708a082b51d13be753",
+      "sensitive": false
+    },
+    {
+      "operation": "file_copy",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000005",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_copy",
+        "arguments": {
+          "path": "c:/Fixture/Grüße.txt",
+          "destination": "d:/Copy/Grüße.txt",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "path": "C:\\Fixture\\Grüße.txt",
+        "destination": "D:\\Copy\\Grüße.txt",
+        "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000005",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_copy",
+        "arguments": {
+          "path": "c:\\fixture\\grüße.txt",
+          "destination": "d:\\copy\\grüße.txt",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "68cc5a6449cdc6e3bbed125cd045e28ba4bdbf3e5f5660acf88139a1d2dafd8e",
+      "sensitive": false
+    },
+    {
+      "operation": "file_move",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000006",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_move",
+        "arguments": {
+          "path": "c:/Fixture/Grüße.txt",
+          "destination": "d:/Copy/Grüße.txt",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "path": "C:\\Fixture\\Grüße.txt",
+        "destination": "D:\\Copy\\Grüße.txt",
+        "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000006",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_move",
+        "arguments": {
+          "path": "c:\\fixture\\grüße.txt",
+          "destination": "d:\\copy\\grüße.txt",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "bb9a22165acff1f92837f03524dd126235c8a951abe638fc440566f3670debaf",
+      "sensitive": false
+    },
+    {
+      "operation": "file_delete",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000007",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_delete",
+        "arguments": {
+          "path": "c:/Fixture/Grüße.txt",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "path": "C:\\Fixture\\Grüße.txt",
+        "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000007",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "file_delete",
+        "arguments": {
+          "path": "c:\\fixture\\grüße.txt",
+          "expected_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "b20826c4b75913b8f1bca552b6ad9b3d6fc120c929e4a773bb35a4a4e78b20a0",
+      "sensitive": true
+    },
+    {
+      "operation": "local_user_rename",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000008",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "local_user_rename",
+        "arguments": {
+          "username": "AlIce",
+          "expected_sid": "S-1-5-21-123-456-789-1001",
+          "new_username": "BOB"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "username": "alice",
+        "expected_sid": "S-1-5-21-123-456-789-1001",
+        "new_username": "bob"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000008",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "local_user_rename",
+        "arguments": {
+          "username": "alice",
+          "expected_sid": "S-1-5-21-123-456-789-1001",
+          "new_username": "bob"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "ea8dcc3b56ae7239b8e7fe57b01668ecc072897e17444e0f76fc44ea058d6849",
+      "sensitive": true
+    },
+    {
+      "operation": "service_control",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000009",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "service_control",
+        "arguments": {
+          "name": "ExampleService",
+          "action": "restart"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "name": "ExampleService",
+        "action": "restart"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "00000000000000000000000000000009",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "service_control",
+        "arguments": {
+          "name": "ExampleService",
+          "action": "restart"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "779d1571c6bce4121b5110056f73b2ba196717888e21e4343c51f11ba4f69ddc",
+      "sensitive": true
+    },
+    {
+      "operation": "program_close",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000a",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "program_close",
+        "arguments": {
+          "pid": 1234,
+          "start_time": "2026-10-20T00:00:00.000Z"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "pid": 1234,
+        "start_time": "2026-10-20T00:00:00.000Z"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000a",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "program_close",
+        "arguments": {
+          "pid": 1234,
+          "start_time": "2026-10-20T00:00:00.000Z"
+        },
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "603fcd57ec2be6f07898af16752b518b0f814482083b346139cd1419f3057665",
+      "sensitive": false
+    },
+    {
+      "operation": "program_kill",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000b",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "program_kill",
+        "arguments": {
+          "pid": 1234,
+          "start_time": "2026-10-20T00:00:00.000Z"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "pid": 1234,
+        "start_time": "2026-10-20T00:00:00.000Z"
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000b",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "program_kill",
+        "arguments": {
+          "pid": 1234,
+          "start_time": "2026-10-20T00:00:00.000Z"
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "2c4cf4b77df2cb16b6cc5a97a7bc86a6a99e4f22b173e3bf4afda3cc2990dec5",
+      "sensitive": true
+    },
+    {
+      "operation": "powershell",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000c",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "powershell",
+        "arguments": {
+          "script": "Write-Output \"Grüße — أهلًا\""
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {
+        "script": "Write-Output \"Grüße — أهلًا\"",
+        "timeout_seconds": 30
+      },
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000c",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "powershell",
+        "arguments": {
+          "script": "Write-Output \"Grüße — أهلًا\"",
+          "timeout_seconds": 30
+        },
+        "risk": "sensitive",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "f7c89d2e21bc28c8b90f2651728a9548599e06dda4fa35a77f4679c05698fbf6",
+      "sensitive": true
+    },
+    {
+      "operation": "sleep",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000d",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "sleep",
+        "arguments": {},
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {},
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000d",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "sleep",
+        "arguments": {},
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "69f22f0389f2e7333dccbf577eee40878bc96a71837e9859bb2ce6b33832823d",
+      "sensitive": false
+    },
+    {
+      "operation": "wake",
+      "request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000e",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "wake",
+        "arguments": {},
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "normalized_arguments": {},
+      "normalized_request": {
+        "version": "2.0-draft2",
+        "request_id": "0000000000000000000000000000000e",
+        "correlation_id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        "owner_id": "example-owner",
+        "client_id": "example-client",
+        "device_id": "example-pc",
+        "device_identity_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+        "policy_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "operation": "wake",
+        "arguments": {},
+        "risk": "routine",
+        "purpose": "اختبار ثابت — Grüße aus Köln",
+        "expires_at_utc": "2027-01-15T08:05:00Z"
+      },
+      "spec_sha256": "d0466b715c6ce4dcfe59b85c3b47719d3e2b4e404f256d9850e9f669d06ad581",
+      "sensitive": false
+    }
+  ]
+}
