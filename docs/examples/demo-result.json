@@ -19,6 +19,8 @@
     ],
     "refused_because": "Observed bytes do not match requested content",
     "file_still_reserved": true,
-    "state_after_restart": "VERIFYING"
+    "state_after_restart": "VERIFYING",
+    "state_after_repair_and_new_check": "COMPLETED",
+    "file_released_after_repair": true
   }
 }
