@@ -12,15 +12,23 @@ This offline edition contains selected Python modules from the larger private pr
 
 No API keys, AI models, personal servers or physical devices are required.
 
-### In the browser
+### Review without running code
+
+[Read the recorded demo result](docs/examples/demo-result.json) · [See the verification record](docs/verification.md)
+
+These examples are available directly on GitHub without a download or a GitHub account. The [automated checks](https://github.com/mufasa1611/sandra-automation-showcase/actions/workflows/ci.yml) show the latest test status. Use either option below only if you want to reproduce the results yourself.
+
+### Run in the browser (optional)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/mufasa1611/sandra-automation-showcase?quickstart=1)
 
-This opens a ready-made Python 3.12 environment; nothing is installed on your computer. It needs a GitHub account and uses that account's Codespaces allowance. When the terminal is ready, run `python demo.py`.
+This opens a ready-made Python 3.12 environment; nothing is installed on your computer. It needs a GitHub account and uses that account's Codespaces allowance. When the terminal is ready, run `python demo.py`. To run the regression suite there as well, use `python -B -m unittest discover -s tests -t . -v`.
+
+Stop or [delete your Codespace](https://github.com/codespaces) when finished. A stopped Codespace can still use storage allowance.
 
 ### On your computer
 
-Requires Git and Python 3.12. There are no packages to install.
+Requires Git and Python 3.12. Check your interpreter with `python --version` (or `python3 --version`). There are no packages to install.
 
 ```bash
 git clone https://github.com/mufasa1611/sandra-automation-showcase.git
@@ -29,7 +37,13 @@ python demo.py
 python -m unittest discover -s tests -t . -v
 ```
 
-On Linux and macOS the command may be `python3`.
+On Linux and macOS the command may be `python3`. The demo uses a temporary SQLite database that is removed on normal exit; it prints its result rather than creating a permanent database. The checkout and possible Python bytecode caches remain. Use `python -B` in place of `python` to avoid writing bytecode caches; remove your checkout when you no longer need it.
+
+For a focused example of the safety logic, run just the test that refuses incomplete evidence and retains the resource claim:
+
+```bash
+python -B -m unittest tests.broker_v2.test_input_rejection.InputRejectionTests.test_incomplete_refresh_failure_keeps_the_claim -v
+```
 
 ### What you should see
 
