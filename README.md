@@ -104,7 +104,7 @@ GitHub Actions runs the suite and the demo on Linux for every push to `main`; th
 | `broker_v2/verification.py` | Compares the separate proof with the request before an operation can complete |
 | `broker_v2/input_evidence.py` | Checks the evidence when a mouse or keyboard action was refused or stopped halfway |
 | `broker_v2/continuity.py` | Records which connection an operation was sent over, and prevents a second send |
-| `broker_v2/external_stop.py` | Closes an operation that never reported back: after a reviewed stop and restart of the computer, it releases the reservation without claiming success |
+| `broker_v2/external_stop.py` | For an operation that never reported back: after a reviewed stop and restart of the computer, it releases the reservation; the outcome stays unconfirmed |
 | `broker_v2/operation_diagnostics.py` | Explains why an outcome is unknown, using field names and codes only, never the content of the reply |
 | `broker_v2/ports.py` | The connection point for a real device adapter; none is included here |
 | `broker_v2/journal.py` | A short import path to the journal |
