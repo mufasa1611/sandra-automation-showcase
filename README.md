@@ -55,4 +55,4 @@ The [recorded JSON result](docs/examples/demo-result.json) shows all five expect
 
 The larger project includes actual endpoint adapters and deployment tooling; those runtime integrations, infrastructure and credentials are intentionally excluded. This edition does not represent a validated production deployment or expose a live management service.
 
-Selected source has been adapted to replace infrastructure-specific identifiers and addresses. A distribution license and dependency review must be completed before public release.
+Selected source has been adapted to replace infrastructure-specific identifiers and addresses. This portfolio edition is presented for technical review. No open-source license is granted for the original project code. Separately installed third-party components remain subject to their own terms; see [dependency notices](THIRD_PARTY_NOTICES.md).
