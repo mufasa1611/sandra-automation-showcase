@@ -36,3 +36,17 @@ The main-branch history was checked for common credential patterns, private netw
 ## Successful hosted verification (29 December 2026)
 
 [GitHub Actions run 52577929581, attempt 2](https://github.com/mufasa1611/sandra-automation-showcase/actions/runs/52577929581/attempts/2) completed successfully on the public showcase. All 30 regression tests passed, with no failures or skips. The runner validated the full five-state lifecycle, the idempotent replay, and the persisted completed state after reopening the journal. The previous runs' lack of job steps does not establish their cause.
+
+## Windows follow-up (29 December 2026)
+
+Running the suite on Windows (Python 3.12.10) showed two problems that the Linux runs had not:
+
+- **11 of the 30 tests ended with an error on Windows.** The tests left SQLite connections open, and Windows does not delete a file that is still in use. The tests now close every connection they open. The journal code itself was not affected.
+- **The rejected-input path referred to a private module that is not part of this edition,** so it could not run here, and no test covered it. The two evidence checks it needs are now in `broker_v2/input_evidence.py`, without any device or transport code.
+
+Seven tests were added for refused inputs and stopped batches, including forged and altered evidence.
+
+| Check | Result | Environment |
+| --- | --- | --- |
+| Regression suite | 37 passed; no failures or skips | Windows, Python 3.12.10 |
+| Synthetic lifecycle demo | Same result as the recorded JSON | Same Windows environment |
