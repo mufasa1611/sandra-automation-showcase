@@ -99,6 +99,9 @@ def validate_action(action, arguments, *, max_coordinate=MAX_LEGACY_COORDINATE, 
     return arguments
 
 
+# One limit for admitting a batch and for checking its evidence: a batch that is
+# accepted must also be verifiable.
+MAX_NATIVE_BATCH_STEPS = 10
 NATIVE_BATCH_ACTIONS = frozenset({
     'mouse_move', 'mouse_click', 'mouse_drag', 'mouse_scroll',
     'keyboard_type', 'keyboard_shortcut',
@@ -124,7 +127,7 @@ def validate_native_batch(arguments):
     if type(arguments) is not dict or set(arguments) != {'steps'}:
         raise ValueError('invalid_batch_arguments')
     steps = arguments['steps']
-    if type(steps) is not list or not 1 <= len(steps) <= 10:
+    if type(steps) is not list or not 1 <= len(steps) <= MAX_NATIVE_BATCH_STEPS:
         raise ValueError('invalid_batch_length')
     ids = set()
     for index, step in enumerate(steps):

@@ -9,11 +9,11 @@ import hashlib
 import re
 
 from endpoint_protocol.contract import canonical_bytes
+from .adapters.windows.actions import MAX_NATIVE_BATCH_STEPS
 from .desktop_contract import validate_desktop_arguments
 
 SESSION_SOURCE = 'endpoint-computer-session'
 BATCH_SOURCE = 'endpoint-computer-batch'
-MAX_BATCH_STEPS = 5
 
 
 def _hex(value, length):
@@ -82,6 +82,17 @@ def _fresh_capture(child, fresh):
             and fresh['image_received'] is True and fresh['png_verified'] is True)
 
 
+def _failed_capture(child, failed):
+    """Accept only a complete failure record bound to this step's own follow-up."""
+    return (set(failed) == {'ok', 'status', 'code', 'request_id', 'action_request_id',
+                            'automatic_replay', 'ui_verified'}
+            and failed['ok'] is False and failed['status'] == 'refresh_failed'
+            and type(failed['code']) is str and re.fullmatch('[a-z_]{1,96}', failed['code']) is not None
+            and failed['request_id'] == post_capture_request(child)['request_id']
+            and failed['action_request_id'] == child['request_id']
+            and failed['automatic_replay'] is False and failed['ui_verified'] is False)
+
+
 def batch_evidence(request, facts):
     """Bind every recorded step to the frozen batch and its fresh capture chain."""
     try:
@@ -94,7 +105,7 @@ def batch_evidence(request, facts):
                 or any(facts[key] is not False for key in
                        ('independent', 'ui_verified', 'automatic_replay', 'surface_identity_verified'))
                 or not _hex(facts['initial_surface_sha256'], 64)
-                or not 1 <= len(records) <= len(steps) <= MAX_BATCH_STEPS):
+                or not 1 <= len(records) <= len(steps) <= MAX_NATIVE_BATCH_STEPS):
             return False
         capture, topology = args['capture_id'], args['topology_revision']
         reason = 'completed'
@@ -109,6 +120,8 @@ def batch_evidence(request, facts):
                 continue
             fresh = record['post_capture']
             if fresh['ok'] is False:
+                if not _failed_capture(child, fresh):
+                    return False
                 reason = 'refresh_failed'
                 continue
             if not _fresh_capture(child, fresh):

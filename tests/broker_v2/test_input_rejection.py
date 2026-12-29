@@ -9,7 +9,9 @@ import sqlite3
 import tempfile
 import unittest
 
+from broker_v2.adapters.windows.actions import MAX_NATIVE_BATCH_STEPS
 from broker_v2.contract import DESKTOP_VERSION, ExecutorBinding, sha
+from broker_v2.desktop_contract import validate_desktop_arguments
 from broker_v2.input_evidence import (BATCH_SOURCE, SESSION_SOURCE, batch_child_request, batch_digest,
                                       batch_evidence, input_evidence, post_capture_request)
 from broker_v2.journal import QueueJournal
@@ -55,6 +57,21 @@ def stopped_batch(original):
                 stop_reason='input_rejected', steps=[
                     dict(id='first', phase_facts=step_facts(first, rejected=False), post_capture=fresh),
                     dict(id='second', phase_facts=step_facts(second, rejected=True))])
+
+
+def failed_refresh(original):
+    """The first step ran, but the picture that should follow it never arrived."""
+    args = original['arguments']
+    first = batch_child_request(original, 0, args['capture_id'], args['topology_revision'])
+    failed = dict(ok=False, status='refresh_failed', code='computer_post_capture_failed',
+                  request_id=post_capture_request(first)['request_id'], action_request_id=first['request_id'],
+                  automatic_replay=False, ui_verified=False)
+    return dict(stopped_batch(original), stop_reason='refresh_failed', steps=[
+        dict(id='first', phase_facts=step_facts(first, rejected=False), post_capture=failed)])
+
+
+def batch_request(arguments):
+    return dict(request(operation='visual_input', arguments=arguments), version=DESKTOP_VERSION)
 
 
 class InputRejectionTests(unittest.TestCase):
@@ -157,6 +174,44 @@ class InputRejectionTests(unittest.TestCase):
             with self.subTest(name), self.assertRaisesRegex(ValueError, 'current native input rejection'):
                 self.finish((oid, epoch, result, forged), rejected=True)
         self.assertEqual(self.held(oid), 1)
+
+    def test_failed_refresh_with_a_bound_record_is_a_proven_failure(self):
+        oid, epoch, result, proof = self.ready(BATCH)
+        proof = dict(proof, facts=failed_refresh(batch_request(BATCH)))
+        self.assertEqual(self.finish((oid, epoch, result, proof), rejected=True)['state'], 'FAILED')
+        self.assertEqual(self.held(oid), 0)
+
+    def test_incomplete_refresh_failure_keeps_the_claim(self):
+        oid, epoch, result, proof = self.ready(BATCH)
+        facts = failed_refresh(batch_request(BATCH))
+        step = facts['steps'][0]
+        failed = step['post_capture']
+        cases = [dict(ok=False), dict(failed, request_id='f'*32), dict(failed, action_request_id='f'*32),
+                 dict(failed, automatic_replay=True), dict(failed, status='other'), dict(failed, code=''),
+                 dict(failed, unexpected=1)]
+        cases += [{key: value for key, value in failed.items() if key != missing} for missing in failed]
+        for post_capture in cases:
+            forged = dict(proof, facts=dict(facts, steps=[dict(step, post_capture=post_capture)]))
+            with self.subTest(post_capture=post_capture), self.assertRaisesRegex(
+                    ValueError, 'current native input rejection'):
+                self.finish((oid, epoch, result, forged), rejected=True)
+            self.assertEqual(self.held(oid), 1)
+        self.assertEqual(self.journal.status(OWNER, oid)['state'], 'VERIFYING')
+
+    def test_every_admitted_batch_length_can_be_verified(self):
+        def batch(length):
+            return dict(BATCH, arguments=dict(steps=[
+                dict(id=f'step{n}', action='mouse_move', arguments=dict(x=n, y=1)) for n in range(length)]))
+        for length in range(1, MAX_NATIVE_BATCH_STEPS + 1):
+            with self.subTest(length=length):
+                original = batch_request(batch(length))
+                child = batch_child_request(original, 0, BATCH['capture_id'], BATCH['topology_revision'])
+                facts = dict(stopped_batch(batch_request(BATCH)), batch_sha256=batch_digest(original),
+                             steps=[dict(id='step0', phase_facts=step_facts(child, rejected=True))])
+                self.assertTrue(batch_evidence(original, facts))
+        with self.assertRaisesRegex(ValueError, 'invalid_batch_length'):
+            validate_desktop_arguments('visual_input', batch(MAX_NATIVE_BATCH_STEPS + 1))
+        validate_desktop_arguments('visual_input', batch(MAX_NATIVE_BATCH_STEPS))
 
 
 if __name__ == '__main__':

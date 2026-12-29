@@ -10,7 +10,8 @@ a subsequent capture is needed to verify the visible application result.
 import json
 import re
 
-from .adapters.windows.actions import MAX_G2_COORDINATE, validate_action, validate_native_batch
+from .adapters.windows.actions import (MAX_G2_COORDINATE, MAX_NATIVE_BATCH_STEPS, validate_action,
+                                       validate_native_batch)
 from .adapters.windows.policy import validate_progress
 from .message_contract import MESSAGE_OPERATIONS, validate_message_arguments
 
@@ -103,7 +104,7 @@ def _normalize_batch_shortcuts(arguments):
     if type(arguments) is not dict or set(arguments) != {'steps'}:
         return arguments
     steps = arguments['steps']
-    if type(steps) is not list or not 1 <= len(steps) <= 10:
+    if type(steps) is not list or not 1 <= len(steps) <= MAX_NATIVE_BATCH_STEPS:
         return arguments
     return {'steps': [
         {**step, 'arguments': _normalize_shortcut(step['arguments'])}

@@ -50,7 +50,7 @@ On Linux and macOS the command may be `python3`.
 }
 ```
 
-The second command runs the automated tests for the published modules. It ends with `Ran 37 tests` and `OK`.
+The second command runs the automated tests for the published modules. It ends with `Ran 40 tests` and `OK`.
 
 ## Engineering highlights
 
@@ -78,7 +78,7 @@ The demo exercises the real journal through a synthetic operation lifecycle. No 
 
 ## Verification
 
-**37 tests pass on Windows with Python 3.12.10** (checked 29 December 2026). They cover rejection of malformed inputs, conflicting claims, receipt ordering, verification proof mismatches, refused and stopped inputs, replay behavior and transactional rollback after simulated crashes.
+**40 tests pass on Windows with Python 3.12.10** (checked 29 December 2026). They cover rejection of malformed inputs, conflicting claims, receipt ordering, verification proof mismatches, refused and stopped inputs, replay behavior and transactional rollback after simulated crashes.
 
 GitHub Actions runs the suite and the demo on Linux for every push to `main`; the badge above shows the latest result. See the [verification record](docs/verification.md) for earlier runs, reproduction steps and limitations.
 
