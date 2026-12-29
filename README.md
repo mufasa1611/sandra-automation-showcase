@@ -1,5 +1,7 @@
 # Sandra — Reliable Intelligent Automation
 
+[![Offline checks](https://github.com/mufasa1611/sandra-automation-showcase/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mufasa1611/sandra-automation-showcase/actions/workflows/ci.yml)
+
 Sandra is my experimental distributed computer-control and automation platform. A central engineering goal is that an automation system must not claim success simply because a command returned successfully: it must demonstrate that the intended result occurred.
 
 **Author:** Mohamed Farid Abdelghany · Computer engineering · Industrial robotics experience
@@ -43,7 +45,7 @@ The [recorded JSON result](docs/examples/demo-result.json) shows all five expect
 
 ## Verification
 
-**30 tests passed locally on 29 December 2026** using the extracted edition. Tests include rejection of malformed inputs, conflicting claims, receipt ordering, verification proof mismatches, replay behavior and transactional rollback after simulated crashes. See the [verification record](docs/verification.md) for reproduction steps and limitations. The hosted CI workflow is configured but its first run ended without recorded steps; hosted verification is still pending.
+**30 tests passed locally on 29 December 2026** using the extracted edition. Tests include rejection of malformed inputs, conflicting claims, receipt ordering, verification proof mismatches, replay behavior and transactional rollback after simulated crashes. See the [verification record](docs/verification.md) for reproduction steps and limitations. The [hosted GitHub Actions run](https://github.com/mufasa1611/sandra-automation-showcase/actions/runs/52577929581) also passed all 30 tests and validated the synthetic operation lifecycle.
 
 | Source area | Responsibility |
 | --- | --- |
