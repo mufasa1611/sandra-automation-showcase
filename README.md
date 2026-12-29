@@ -1,0 +1,54 @@
+# Sandra — Reliable Intelligent Automation
+
+Sandra is my experimental distributed computer-control and automation platform. A central engineering goal is that an automation system must not claim success simply because a command returned successfully: it must demonstrate that the intended result occurred.
+
+**Author:** Mohamed Farid Abdelghany · Computer engineering · Industrial robotics experience
+
+This offline edition contains selected Python modules from the larger private project. It exposes the operation contract, transactional SQLite journal, resource claims, execution receipts and independent verification logic without connecting to any real device.
+
+## Engineering highlights
+
+- **Bounded operation contracts:** validate argument shapes, file paths and requested actions before admission.
+- **Durable state:** record queue transitions and competing resource claims atomically.
+- **Independent verification:** bind completion to matching execution evidence and a separate read-only observation.
+- **Idempotency:** duplicate completion is recognized; conflicting proof is rejected.
+- **Failure handling:** unknown execution outcomes retain their claims instead of being silently replayed.
+- **Recovery:** persisted state survives process restarts; crash tests cover completion checkpoints.
+
+```mermaid
+flowchart LR
+ A["Operation request"] --> B["Contract & scope"]
+ B --> C["SQLite journal & claim"]
+ C --> D["Simulated executor receipts"]
+ D --> E["Independent evidence"]
+ E --> F{"Verified?"}
+ F -->|Yes| G["Completed"]
+ F -->|No or uncertain| H["Retain state for review"]
+```
+
+## Run the offline showcase
+
+Python 3.12; standard library only.
+
+```bash
+python demo.py
+python -m unittest discover -s tests -t . -v
+```
+
+The demo exercises the real journal through a synthetic operation lifecycle. No command, remote file write or network request is performed. Expected states are `QUEUED → CLAIMED → RUNNING → VERIFYING → COMPLETED`. It also demonstrates duplicate completion and persistence across a restart.
+
+## Verification
+
+**30 tests passed locally on 29 December 2026** using the extracted edition. Tests include rejection of malformed inputs, conflicting claims, receipt ordering, verification proof mismatches, replay behavior and transactional rollback after simulated crashes.
+
+| Source area | Responsibility |
+| --- | --- |
+| `broker_v2/contract.py`, `operation_validation.py` | Canonical values and validation |
+| `broker_v2/dispatcher/journal.py`, `schema.py` | Persistent operation state and transactions |
+| `broker_v2/verification.py` | Independent evidence and completion |
+| `endpoint_protocol/` | Protocol validation types |
+| `tests/` | Isolated regression tests and synthetic fixtures |
+
+The larger project includes actual endpoint adapters and deployment tooling; those runtime integrations, infrastructure and credentials are intentionally excluded. This edition does not represent a validated production deployment or expose a live management service.
+
+Selected source has been adapted to replace infrastructure-specific identifiers and addresses. A distribution license and dependency review must be completed before public release.
