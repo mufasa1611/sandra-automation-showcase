@@ -1,0 +1,12 @@
+{
+  "mode": "synthetic evidence; no remote execution",
+  "states": [
+    "QUEUED",
+    "CLAIMED",
+    "RUNNING",
+    "VERIFYING",
+    "COMPLETED"
+  ],
+  "idempotent_replay": true,
+  "state_after_restart": "COMPLETED"
+}

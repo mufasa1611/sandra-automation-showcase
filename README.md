@@ -37,9 +37,13 @@ python -m unittest discover -s tests -t . -v
 
 The demo exercises the real journal through a synthetic operation lifecycle. No command, remote file write or network request is performed. Expected states are `QUEUED → CLAIMED → RUNNING → VERIFYING → COMPLETED`. It also demonstrates duplicate completion and persistence across a restart.
 
+## Actual demo result
+
+The [recorded JSON result](docs/examples/demo-result.json) shows all five expected lifecycle states, successful recognition of an idempotent replay, and a persisted completed state after restarting the journal. This is synthetic evidence, not a remote device operation.
+
 ## Verification
 
-**30 tests passed locally on 29 December 2026** using the extracted edition. Tests include rejection of malformed inputs, conflicting claims, receipt ordering, verification proof mismatches, replay behavior and transactional rollback after simulated crashes.
+**30 tests passed locally on 29 December 2026** using the extracted edition. Tests include rejection of malformed inputs, conflicting claims, receipt ordering, verification proof mismatches, replay behavior and transactional rollback after simulated crashes. See the [verification record](docs/verification.md) for reproduction steps and limitations. The hosted CI workflow is configured but its first run ended without recorded steps; hosted verification is still pending.
 
 | Source area | Responsibility |
 | --- | --- |
