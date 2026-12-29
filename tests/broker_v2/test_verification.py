@@ -1,4 +1,5 @@
 """Independent structured evidence and immutable canonical completion proofs."""
+from contextlib import closing
 from dataclasses import replace
 import hashlib
 import json
@@ -51,7 +52,7 @@ class VerificationTests(unittest.TestCase):
                 'sha256':hashlib.sha256(b'x').hexdigest(),'volume_id':'volume-fixture','file_id':'file-fixture','reparse_free':True}}
 
     def held(self,oid):
-        with sqlite3.connect(self.path) as c:return c.execute('SELECT count(*) FROM v2_claims WHERE operation_id=?',(oid,)).fetchone()[0]
+        with closing(sqlite3.connect(self.path)) as c:return c.execute('SELECT count(*) FROM v2_claims WHERE operation_id=?',(oid,)).fetchone()[0]
 
     def test_normal_verification_releases_only_matching_claim_and_survives_restart(self):
         oid,epoch,result=self.ready();proof=self.proof(oid,epoch)
@@ -124,7 +125,7 @@ class VerificationTests(unittest.TestCase):
 
     def test_short_transaction_outside_probe_does_not_hold_writer(self):
         oid,epoch,result=self.ready();self.proof(oid,epoch)
-        with sqlite3.connect(self.path,timeout=.1) as c:c.execute('BEGIN IMMEDIATE');c.rollback()
+        with closing(sqlite3.connect(self.path,timeout=.1)) as c:c.execute('BEGIN IMMEDIATE');c.rollback()
 
     def test_default_or_nontrue_checker_cannot_complete_from_narration(self):
         oid,epoch,result=self.ready();proof=self.proof(oid,epoch)
@@ -134,7 +135,7 @@ class VerificationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.j.finalize_verified(OWNER,oid,epoch,self.probe,proof,result,NOW+4)
             self.assertEqual(self.held(oid),1)
-            with sqlite3.connect(self.path) as c:
+            with closing(sqlite3.connect(self.path)) as c:
                 self.assertEqual(c.execute('SELECT count(*) FROM v2_verifications').fetchone()[0],0)
 
     def test_process_crash_at_every_completion_checkpoint_rolls_back_atomically(self):
@@ -160,7 +161,7 @@ j.finalize_verified(owner,1,1,probe,json.loads(sys.argv[3]),json.loads(sys.argv[
                 reopened=QueueJournal(self.path)
                 self.assertEqual(reopened.status(OWNER,oid)['state'],'VERIFYING')
                 self.assertEqual(self.held(oid),1)
-                with sqlite3.connect(self.path) as c:
+                with closing(sqlite3.connect(self.path)) as c:
                     self.assertEqual(c.execute('SELECT count(*) FROM v2_verifications').fetchone()[0],0)
                     self.assertEqual(c.execute('PRAGMA integrity_check').fetchone()[0],'ok')
         self.j.finalize_verified(OWNER,oid,epoch,self.probe,proof,result,NOW+4)
