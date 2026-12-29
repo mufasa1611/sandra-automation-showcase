@@ -55,3 +55,13 @@ Ten tests were added for refused inputs and stopped batches, including forged, a
 | --- | --- | --- |
 | Regression suite | 40 passed; no failures or skips | Windows, Python 3.12.10 |
 | Synthetic lifecycle demo | Same result as the recorded JSON | Same Windows environment |
+
+## Demo with a false success (29 December 2026)
+
+`demo.py` now takes two operations through the journal. Both get the answer "OK"; in the second one the simulated file was cut short, so the completion is refused and the file stays reserved. The broker code did not change. `docs/make_animation.py` draws `docs/examples/story.gif` from a real run and needs Pillow; the demo and the tests need no packages.
+
+| Check | Result | Environment |
+| --- | --- | --- |
+| Complete test suite | 43 passed; no failures or skips | Windows, Python 3.12.10 |
+
+`QueueJournal.upgrade_offline_copy`, the offline database migration, relies on POSIX file ownership checks and does not run on Windows.

@@ -8,5 +8,17 @@
     "COMPLETED"
   ],
   "idempotent_replay": true,
-  "state_after_restart": "COMPLETED"
+  "state_after_restart": "COMPLETED",
+  "false_success": {
+    "computer_answered_ok": true,
+    "states": [
+      "QUEUED",
+      "CLAIMED",
+      "RUNNING",
+      "VERIFYING"
+    ],
+    "refused_because": "Observed bytes do not match requested content",
+    "file_still_reserved": true,
+    "state_after_restart": "VERIFYING"
+  }
 }
