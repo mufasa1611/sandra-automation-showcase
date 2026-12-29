@@ -1,4 +1,5 @@
 """Canonical scoped journal bindings, receipts and claim atomicity."""
+from contextlib import closing
 from dataclasses import replace
 import concurrent.futures
 from pathlib import Path
@@ -71,11 +72,11 @@ class JournalTests(Fixture):
 
     def test_failed_claim_transaction_leaves_neither_state_nor_partial_claim(self):
         a=self.submit()
-        with sqlite3.connect(self.path) as c:
+        with closing(sqlite3.connect(self.path)) as c:
             c.execute("CREATE TRIGGER fail_claim BEFORE INSERT ON v2_claims BEGIN SELECT RAISE(ABORT,'injected'); END")
         with self.assertRaises(sqlite3.IntegrityError):self.claim(a)
         self.assertEqual(self.j.status(OWNER,a)['state'],'QUEUED')
-        with sqlite3.connect(self.path) as c:
+        with closing(sqlite3.connect(self.path)) as c:
             self.assertEqual(c.execute('SELECT count(*) FROM v2_claims').fetchone()[0],0)
             c.execute('DROP TRIGGER fail_claim')
         self.assertEqual(self.claim(a),1)
@@ -113,7 +114,7 @@ class JournalTests(Fixture):
 
     def test_status_does_not_request_database_writer_lock(self):
         a=self.submit()
-        with sqlite3.connect(self.path,timeout=.1) as c:
+        with closing(sqlite3.connect(self.path,timeout=.1)) as c:
             c.execute('BEGIN IMMEDIATE')
             self.assertEqual(self.j.status(OWNER,a)['state'],'QUEUED')
             c.rollback()

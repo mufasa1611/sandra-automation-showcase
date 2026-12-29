@@ -82,11 +82,11 @@ def finalize_verified(journal, principal, oid, epoch, probe, proof, execution_re
             # A stopped batch may contain completed inputs. Its independently
             # checked prefix never means the entire batch was not sent, and it
             # cannot rewrite an already UNKNOWN operation.
-            from .dispatcher.computer_use_provider import session_evidence, batch_evidence
+            from .input_evidence import input_evidence, batch_evidence
             request = json.loads(b['request_json'])
             facts = proof['facts']
             valid_rejection = (type(facts) is dict and (
-                facts.get('kind') == 'native_input_rejected' and session_evidence(request, facts)
+                facts.get('kind') == 'native_input_rejected' and input_evidence(request, facts)
                 or facts.get('kind') == 'native_batch_stopped' and batch_evidence(request, facts)))
             if (r['state'] != 'VERIFYING' or request.get('operation') != 'visual_input'
                     or not valid_rejection):

@@ -1,0 +1,7 @@
+{
+  "name": "Sandra showcase",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md", "demo.py"] }
+  }
+}
