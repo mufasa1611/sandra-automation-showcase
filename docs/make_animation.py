@@ -63,7 +63,7 @@ def story(number, title, result, shown):
         final = state == "COMPLETED"
         frame.box(x, 418, 172, 38, (GREEN if final else BLUE) if on else BACK, EDGE)
         frame.text(x+86, 437, state, 15, BACK if on else DIM, "mm", bold=on)
-    frame.text(40, 480, "Simulated computer and file. The journal and the decision are the published broker code.", 14, GREY)
+    frame.text(40, 480, "Computer, file and check are simulated. The journal and the reservation are the published broker code.", 14, GREY)
     return frame.done()
 
 
@@ -79,7 +79,7 @@ def ending(good, bad):
         frame.text(x+24, 290, "The broker decides", 17, GREY)
         frame.text(x+24, 314, "COMPLETED" if result["refused"] is None else "NOT COMPLETED", 28, color, bold=True)
     frame.text(480, 420, 'An answer of "OK" is not proof. Sandra checks the result itself.', 23, anchor="mm")
-    frame.text(40, 480, "Simulated computer and file. The journal and the decision are the published broker code.", 14, GREY)
+    frame.text(40, 480, "Computer, file and check are simulated. The journal and the reservation are the published broker code.", 14, GREY)
     return frame.done()
 
 

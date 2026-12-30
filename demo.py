@@ -1,7 +1,8 @@
 """Two offline operations through the real journal: one true success and one false one.
 
-The computer, its disk and the separate check are simulated. The journal, the reservations and the decision
-are the published broker code.
+The computer, its disk and the separate check are simulated. The journal, the reservations and the rule that only
+matching proof completes an operation are the published broker code. What counts as proof is supplied to the broker
+from outside: here that is `evidence_checker`, which compares the fingerprint (SHA-256) of the file.
 """
 import argparse
 import base64
@@ -59,12 +60,16 @@ def run(written):
 
         # A separate, read-only check looks at the file itself.
         probe = ProbeBinding("owner", "pc", "a"*64, "synthetic-read-only-probe")
-        challenge = journal.begin_probe(OWNER, operation, epoch, probe, NOW+2)
-        proof = {"nonce": challenge["nonce"], "operation_id": operation,
-                 "request_id": row["request_id"], "spec_sha256": row["spec_sha256"],
-                 "device_id": "pc", "recorded_epoch": NOW+3,
-                 "facts": {"path": FILE, "exists": True, "sha256": hashlib.sha256(disk[FILE]).hexdigest(),
-                           "volume_id": "volume-fixture", "file_id": "file-fixture", "reparse_free": True}}
+
+        def look(now):
+            challenge = journal.begin_probe(OWNER, operation, epoch, probe, now)
+            return {"nonce": challenge["nonce"], "operation_id": operation,
+                    "request_id": row["request_id"], "spec_sha256": row["spec_sha256"],
+                    "device_id": "pc", "recorded_epoch": now+1,
+                    "facts": {"path": FILE, "exists": True, "sha256": hashlib.sha256(disk[FILE]).hexdigest(),
+                              "volume_id": "volume-fixture", "file_id": "file-fixture", "reparse_free": True}}
+
+        proof = look(NOW+2)
         refused = replayed = None
         try:
             journal.finalize_verified(OWNER, operation, epoch, probe, proof, answer, NOW+4)
@@ -77,9 +82,17 @@ def run(written):
         following = journal.submit_verified(write_request(2), OWNER, BIND, GRANT, NOW)
         file_held = journal.claim(OWNER, following, NOW+1, BIND, GRANT, NOW) is None
         reopened = QueueJournal(db, evidence_checker=evidence_checker)
-        return {"answer": answer, "found": disk[FILE].decode(), "states": states, "refused": refused,
-                "replayed": replayed, "file_held": file_held,
-                "state_after_restart": reopened.status(OWNER, operation)["state"]}
+        result = {"answer": answer, "found": disk[FILE].decode(), "states": list(states), "refused": refused,
+                  "replayed": replayed, "file_held": file_held,
+                  "state_after_restart": reopened.status(OWNER, operation)["state"]}
+
+        # The reservation is not a dead end: once the file is right, a new check completes the operation.
+        if refused:
+            disk[FILE] = WANTED.encode()
+            journal.finalize_verified(OWNER, operation, epoch, probe, look(NOW+5), answer, NOW+7)
+            result["after_repair"] = journal.status(OWNER, operation)["state"]
+            result["released_after_repair"] = journal.claim(OWNER, following, NOW+8, BIND, GRANT, NOW+8) is not None
+        return result
 
 
 def as_json(good, bad):
@@ -88,7 +101,9 @@ def as_json(good, bad):
             "state_after_restart": good["state_after_restart"],
             "false_success": {"computer_answered_ok": bad["answer"]["ok"], "states": bad["states"],
                               "refused_because": bad["refused"], "file_still_reserved": bad["file_held"],
-                              "state_after_restart": bad["state_after_restart"]}}
+                              "state_after_restart": bad["state_after_restart"],
+                              "state_after_repair_and_new_check": bad["after_repair"],
+                              "file_released_after_repair": bad["released_after_repair"]}}
 
 
 def as_text(good, bad):
@@ -106,7 +121,9 @@ def as_text(good, bad):
             lines += [f"   decision           {result['states'][-1]}"]
         lines += ["   next task          " + ("has to wait: the file stays reserved for review" if result["file_held"]
                                              else "may use the file: the reservation is released")]
-    return "\n".join(lines + ["", "Both results are still there after the journal is closed and opened again."])
+        if result["refused"]:
+            lines += [f"   after a repair     a new check finds \"{WANTED}\": {result['after_repair']}, file released"]
+    return "\n".join(lines + ["", "Both decisions are still there after the journal is closed and opened again."])
 
 
 def main():

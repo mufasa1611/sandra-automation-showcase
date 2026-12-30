@@ -24,6 +24,10 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(self.bad["state_after_restart"], "VERIFYING")
         self.assertTrue(self.bad["file_held"])
 
+    def test_a_new_check_releases_the_file_after_a_repair(self):
+        self.assertEqual(self.bad["after_repair"], "COMPLETED")
+        self.assertTrue(self.bad["released_after_repair"])
+
     def test_a_person_gets_text_and_a_file_gets_data(self):
         def output(terminal, *arguments):
             stream = io.StringIO()
